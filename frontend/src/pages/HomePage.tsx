@@ -20,7 +20,11 @@ const steps = [
   },
 ]
 
-export function HomePage() {
+interface HomePageProps {
+  onViewCampaign: (campaignId: number) => void
+}
+
+export function HomePage({ onViewCampaign }: HomePageProps) {
   const totalRaised = placeholderCampaigns.reduce(
     (sum, campaign) => sum + campaign.raisedEth,
     0,
@@ -182,7 +186,10 @@ export function HomePage() {
             <span className="data-pill">Demo data</span>
           </div>
 
-          <CampaignList campaigns={placeholderCampaigns} />
+          <CampaignList
+            campaigns={placeholderCampaigns}
+            onViewCampaign={onViewCampaign}
+          />
         </div>
       </section>
     </main>

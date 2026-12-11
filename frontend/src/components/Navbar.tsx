@@ -6,18 +6,37 @@ const navigation = [
   { href: '#about', label: 'About' },
 ]
 
-export function Navbar() {
+interface NavbarProps {
+  onNavigateHome: (sectionId?: string) => void
+}
+
+export function Navbar({ onNavigateHome }: NavbarProps) {
   return (
     <header className="site-header">
       <div className="container navbar">
-        <a className="brand" href="/" aria-label="CauseChain home">
+        <a
+          className="brand"
+          href="/"
+          aria-label="CauseChain home"
+          onClick={(event) => {
+            event.preventDefault()
+            onNavigateHome()
+          }}
+        >
           <BrandMark />
           <span>CauseChain</span>
         </a>
 
         <nav className="nav-links" aria-label="Primary">
           {navigation.map((item) => (
-            <a key={item.href} href={item.href}>
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={(event) => {
+                event.preventDefault()
+                onNavigateHome(item.href.slice(1))
+              }}
+            >
               {item.label}
             </a>
           ))}
