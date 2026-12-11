@@ -1,20 +1,19 @@
-import type { Campaign, CampaignStatus } from '../data/campaigns'
+import { campaignStatusLabels } from '../data/campaigns'
+import type { Campaign } from '../data/campaigns'
 import { formatEth } from '../lib/format'
-
-const statusLabels: Record<CampaignStatus, string> = {
-  funding: 'Funding',
-  'in-progress': 'In progress',
-  completed: 'Completed',
-}
 
 interface CampaignCardProps {
   campaign: Campaign
+  onViewCampaign: (campaignId: number) => void
 }
 
-export function CampaignCard({ campaign }: CampaignCardProps) {
+export function CampaignCard({ campaign, onViewCampaign }: CampaignCardProps) {
   const progress =
-    campaign.goalEth > 0
-      ? Math.min(100, Math.round((campaign.raisedEth / campaign.goalEth) * 100))
+    campaign.targetEth > 0
+      ? Math.min(
+          100,
+          Math.round((campaign.raisedEth / campaign.targetEth) * 100),
+        )
       : 0
   const isComplete = campaign.status === 'completed'
 
@@ -23,7 +22,7 @@ export function CampaignCard({ campaign }: CampaignCardProps) {
       <div className="card-top">
         <span className="card-category">{campaign.category}</span>
         <span className={`status status-${campaign.status}`}>
-          {statusLabels[campaign.status]}
+          {campaignStatusLabels[campaign.status]}
         </span>
       </div>
 
@@ -33,7 +32,7 @@ export function CampaignCard({ campaign }: CampaignCardProps) {
       <div className="card-progress">
         <div className="progress-labels">
           <strong>{formatEth(campaign.raisedEth)} ETH raised</strong>
-          <span>of {formatEth(campaign.goalEth)} ETH</span>
+          <span>of {formatEth(campaign.targetEth)} ETH</span>
         </div>
         <div
           className="progress-track"
@@ -60,7 +59,11 @@ export function CampaignCard({ campaign }: CampaignCardProps) {
         <span>by {campaign.recipient}</span>
       </div>
 
-      <button type="button" className="card-action">
+      <button
+        type="button"
+        className="card-action"
+        onClick={() => onViewCampaign(campaign.id)}
+      >
         View campaign <span aria-hidden="true">&rarr;</span>
       </button>
     </article>
