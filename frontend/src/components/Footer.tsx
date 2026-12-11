@@ -1,6 +1,10 @@
 import { BrandMark } from './BrandMark'
 
-export function Footer() {
+interface FooterProps {
+  onNavigateHome: (sectionId?: string) => void
+}
+
+export function Footer({ onNavigateHome }: FooterProps) {
   return (
     <footer id="about" className="site-footer">
       <div className="container footer-inner">
@@ -15,8 +19,24 @@ export function Footer() {
         </div>
 
         <nav className="footer-links" aria-label="Footer">
-          <a href="#campaigns">Campaigns</a>
-          <a href="#how-it-works">How it works</a>
+          <a
+            href="#campaigns"
+            onClick={(event) => {
+              event.preventDefault()
+              onNavigateHome('campaigns')
+            }}
+          >
+            Campaigns
+          </a>
+          <a
+            href="#how-it-works"
+            onClick={(event) => {
+              event.preventDefault()
+              onNavigateHome('how-it-works')
+            }}
+          >
+            How it works
+          </a>
           <a href="https://docs.base.org" target="_blank" rel="noreferrer">
             Base docs
           </a>
